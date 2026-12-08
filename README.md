@@ -27,7 +27,7 @@ Node 22.13+。`npm ci`、`npm run build`、`npm run deploy:dry-run` 可檢查獨
 
 ## 待完成的 Google 外部設定
 
-獨立預覽站：待部署。舊站目前仍可讀取，直到全部公開作品和圖片在新站驗證完成。
+獨立預覽站： https://prompt-island-preview.price-island-tw-1103.workers.dev/ 。舊站目前仍可讀取，直到全部公開作品和圖片在新站驗證完成。
 
 1. Firebase Authentication 設定 → 授權網域，加入新站的精確網域。
 2. 在既有 Firebase 網頁 API key 的 HTTP referrer 限制加入新站網址；保留原有比價島來源及 API 限制。
