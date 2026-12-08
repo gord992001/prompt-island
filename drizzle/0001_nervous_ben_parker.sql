@@ -1,0 +1,1 @@
+ALTER TABLE `works` ADD `second_image_key` text;
