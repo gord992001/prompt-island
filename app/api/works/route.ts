@@ -1,4 +1,5 @@
-import {json,fail,user,db,bucket,error,limitedJson} from '@/lib/works';
+import {json,fail,user,db,error,limitedJson} from '@/lib/works';
+import {putImage,deleteImages} from '@/lib/image-store';
 
 export async function GET(request:Request){
  try{
@@ -51,13 +52,12 @@ export async function POST(request:Request){
    if(Number(count?.n)>=200)throw error('每個帳號最多公開 200 筆作品。');
   }
 
-  const storage=bucket();
   const keys=images.map(()=>`public/${body.id}/${crypto.randomUUID()}`);
   const [firstKey,secondKey=null]=keys;
   const fields=[identity.displayName.slice(0,100),body.title.trim(),body.prompt,body.model,body.category,firstKey,secondKey];
   try{
    for(const [index,image] of images.entries()){
-    await storage.put(keys[index],image.bytes,{httpMetadata:{contentType:image.contentType}});
+    await putImage(keys[index],image.bytes,image.contentType);
    }
    const saved=old
     ? await database.prepare('UPDATE works SET author=?,title=?,prompt=?,model=?,category=?,image_key=?,second_image_key=? WHERE id=? AND owner=? AND image_key=?')
@@ -66,13 +66,14 @@ export async function POST(request:Request){
       .bind(body.id,identity.userId,...fields,Date.now()).run();
    if(saved.meta.changes!==1)throw error('作品的公開狀態已更新，請重新整理後再試。',409);
   }catch(e){
-   await storage.delete(keys).catch(()=>console.error('Could not clean up staged images'));
+   await deleteImages(keys).catch(()=>console.error('Could not clean up staged images'));
    throw e;
   }
   if(old){
    const previousKeys=[old.image_key,old.second_image_key].filter((key):key is string=>typeof key==='string');
-   await storage.delete(previousKeys).catch(()=>console.error('Could not clean up replaced images'));
+   await deleteImages(previousKeys).catch(()=>console.error('Could not clean up replaced images'));
   }
   return json({ok:true});
  }catch(e){return fail(e);}
 }
+

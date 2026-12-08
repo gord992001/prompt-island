@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "prompt-island-preview",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "prompt-island-public",
+      "database_id": "9346e5d9-b69a-40b1-a835-20cafc11a1b1"
+    }
+  ]
+}
+

@@ -7,7 +7,7 @@ Google 登入的圖片與提示詞收藏網站。私人資料由瀏覽器直接�
 - 公開作品牆：圖片在上、提示詞在下，分類、模型與關鍵字篩選、複製完整提示詞。
 - Google 登入：沿用比價島 Firebase 專案 `price-island`，需將本網站正式網域加入 Firebase 授權網域及 Google API key 網站限制。
 - Drive 收藏：每作品獨立 JSON，包含優化圖片與提示詞；資料不存網站私人資料庫。
-- 預設私人；公開時複製圖片到 R2、公開提示詞及索引到 D1。取消公開刪除網站副本，保留 Drive 原檔。
+- 預設私人；公開時複製圖片及索引到 D1。取消公開刪除網站副本，保留 Drive 原檔。
 - 刪除作品會先移除公開副本，再永久刪除 Drive 檔案，介面有確認。
 - 公開寫入後端驗證 Firebase RS256 ID Token、Google provider、email_verified 及 owner；Drive token 僅留頁面記憶體，不傳網站伺服器。
 
@@ -21,14 +21,15 @@ Google 登入的圖片與提示詞收藏網站。私人資料由瀏覽器直接�
 
 ## 本機
 
-Node 22.13+。`npm ci`、`npm run db:generate`（僅 schema 改動時）、Sites build helper 建置、使用產出的 wrangler config 套用本機遷移，再 `npm run dev`。
+Node 22.13+。`npm ci`、`npm run build`、`npm run deploy:dry-run` 可檢查獨立 Cloudflare Worker 的建置。
 
-正式發布使用 Sites source helper，D1/R2 綁定見 `.openai/hosting.json`。發布會套用 schema migrations。
+`wrangler.jsonc` 綁定獨立的 `prompt-island-public` D1 資料庫。首次部署前執行 `schema/cloudflare.sql`，並將舊站公開作品與圖片搬入 D1。圖片分為每塊 512 KB，避免超過 D1 的單筆限制；資料庫不保存私人 Drive 收藏。
 
 ## 待完成的 Google 外部設定
 
-網站： https://prompt-island-1104.sahua992001.chatgpt.site
+獨立預覽站：待部署。舊站目前仍可讀取，直到全部公開作品和圖片在新站驗證完成。
 
-1. Firebase Authentication 設定 → 授權網域，加入 `prompt-island-1104.sahua992001.chatgpt.site`。
-2. 若既有 Firebase 網頁 API key 有 HTTP referrer 限制，加入 `https://prompt-island-1104.sahua992001.chatgpt.site/*`；保留原有比價島來源及 API 限制。
+1. Firebase Authentication 設定 → 授權網域，加入新站的精確網域。
+2. 在既有 Firebase 網頁 API key 的 HTTP referrer 限制加入新站網址；保留原有比價島來源及 API 限制。
 3. 用自己的 Google 帳號登入，授權既有 `drive.appdata` 權限，確認私人存取、公開及取消公開。
+
