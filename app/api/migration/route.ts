@@ -71,7 +71,10 @@ export async function POST(request: Request) {
       await deleteImages(keys).catch(() => console.error("Could not clean up failed import"));
       throw cause;
     }
-    return json({ imported: true, remaining: data.works.length - ids.size - 1 });
+    return json({
+      imported: true,
+      remaining: data.works.filter(row => !ids.has(row.id)).length - 1,
+    });
   } catch (cause) {
     return fail(cause);
   }
