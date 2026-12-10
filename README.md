@@ -29,9 +29,11 @@ Node 22.13+。`npm ci`、`npm run db:generate`（僅 schema 改動時）、Sites
 
 正式發布使用 Sites source helper，D1/R2 綁定見 `.openai/hosting.json`。發布會套用 schema migrations。
 
-## 待完成的 Google 外部設定
+## 自行部署時的 Google 登入設定
 
-網站： https://prompt-island-1104.sahua992001.chatgpt.site
+這段供維護者部署或更換網域時使用。一般訪客請從上方的「開啟提示島預覽站」進入。
+
+以下以原 ChatGPT Sites 網域 `prompt-island-1104.sahua992001.chatgpt.site` 為例。部署到其他網域時，請改填該環境實際使用的網域。
 
 1. Firebase Authentication 設定 → 授權網域，加入 `prompt-island-1104.sahua992001.chatgpt.site`。
 2. 若既有 Firebase 網頁 API key 有 HTTP referrer 限制，加入 `https://prompt-island-1104.sahua992001.chatgpt.site/*`；保留原有比價島來源及 API 限制。
