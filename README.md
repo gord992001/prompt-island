@@ -1,5 +1,9 @@
 # 提示島 Prompt Island
 
+提示島是收集創作圖片與生成提示詞的工具。可以把有用的組合存到 Google Drive，日後按分類、模型或關鍵字翻找，也能把選定的作品分享到公開牆。
+
+[開啟提示島預覽站](https://prompt-island-preview.price-island-tw-1103.workers.dev/)
+
 Google 登入的圖片與提示詞收藏網站。私人資料由瀏覽器直接存進使用者的 Google Drive appDataFolder，以 `promptIsland=work-v1` 分開管理，不讀寫比價島收藏。
 
 ## 功能
